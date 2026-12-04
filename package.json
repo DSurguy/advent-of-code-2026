@@ -1,0 +1,31 @@
+{
+  "name": "advent-of-code-2026",
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "nub@0.11.3",
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.11.3",
+      "onFail": "ignore"
+    }
+  },
+  "scripts": {
+    "solution": "nub index.ts",
+    "web:dev": "astro dev",
+    "web:build": "astro build",
+    "web:preview": "astro preview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@nubjs/types": ">=0.4.13 <=0.11.3",
+    "@types/node": "^26",
+    "astro": "^7.4.14",
+    "turbo": "^2.11.13",
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "astro": "^7.4.14"
+  }
+}
