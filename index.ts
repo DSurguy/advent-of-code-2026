@@ -4,7 +4,7 @@ import { parseArgs } from "node:util";
 
 const { values } = parseArgs({
 	args: process.argv,
-  strict: false,
+	strict: false,
 	options: {
 		year: {
 			type: "string",
@@ -19,22 +19,34 @@ const { values } = parseArgs({
 	},
 });
 
-const watch = spawn('nub', ['watch', [
-		resolve(import.meta.dirname),
-		"src",
-		values.year,
-		values.day,
-		"index.ts",
-	].join(sep)]);
+const watch = spawn(
+	"nub",
+	[
+		"watch",
+		[
+			resolve(import.meta.dirname),
+			"src",
+			values.year,
+			values.day,
+			"index.ts",
+		].join(sep),
+	],
+	{
+		env: {
+			...process.env,
+			FORCE_COLOR: "1",
+		},
+	},
+);
 
-watch.stdout.on('data', (data) => {
-  process.stdout.write(data);
+watch.stdout.on("data", (data) => {
+	process.stdout.write(data);
 });
 
-watch.stderr.on('data', (data) => {
-  process.stderr.write(data);
+watch.stderr.on("data", (data) => {
+	process.stderr.write(data);
 });
 
-watch.on('close', (code) => {
-  console.log(`child process exited with code ${code}`);
+watch.on("close", (code) => {
+	console.log(`child process exited with code ${code}`);
 });
