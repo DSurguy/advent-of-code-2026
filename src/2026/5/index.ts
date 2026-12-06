@@ -65,7 +65,7 @@ const getPossibleNumbers = (buttons: string[]): Set<number> => {
 const getLimitedPossibleNumbers = (
 	buttons: string[],
 	limit = 4,
-): Set<number> => {
+): Set<string> => {
 	const seen = new Set<string>();
 	const stack: string[] = ["0"];
 	while (stack[0]) {
@@ -79,7 +79,7 @@ const getLimitedPossibleNumbers = (
 		});
 		stack.shift();
 	}
-	return new Set(seen.keys().toArray().map(Number));
+	return seen;
 };
 
 const sample = `[9] [*9] [/2] [1->9] [oct] [bksp]`;
@@ -127,16 +127,18 @@ try {
 		possibleLimitedSampleValues
 			.values()
 			.toArray()
-			.reduce((acc, v) => acc + v, 0),
+			.reduce((acc, v) => acc + Number(v), 0),
 		35332647,
 	);
 
+	const now = performance.now();
 	const limitedValues = getLimitedPossibleNumbers(inputButtons, 4);
 	console.log(
 		limitedValues
 			.values()
 			.toArray()
-			.reduce((acc, v) => acc + v, 0),
+			.reduce((acc, v) => acc + Number(v), 0),
+		`Time: ${(performance.now() - now).toFixed(2)}ms (${limitedValues.size} keys)`,
 	);
 
 	process.exit(0);
