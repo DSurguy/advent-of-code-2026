@@ -2,7 +2,7 @@
 
 https://adventofcode.com/
 
-Use https://nubjs.com/. Solutions are in typescript.
+Use https://nubjs.com/. Solutions are in typescript. Minimum node version: 22
 
 The following runs the day 3 solution for 2026 in watch mode: `nub run solution -y 2026 -d 3`, extrapolate for other solutions.
 

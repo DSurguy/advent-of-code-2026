@@ -3,6 +3,9 @@
   "version": "0.0.1",
   "type": "module",
   "packageManager": "nub@0.11.3",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "devEngines": {
     "packageManager": {
       "name": "nub",
