@@ -48,18 +48,38 @@ const getPossibleNumbers = (buttons: string[]): Set<number> => {
 				const third = buttons[iii];
 				if (!third) throw new Error(`Missing button at ${iii}`);
 				let value = "0";
-				// if (first === "9" && second === "/2" && third === "*9") debugger;
-				value = buttonToAction(first)(value);
-				// if (Number.isNaN(Number(value))) debugger;
-				value = buttonToAction(second)(value);
-				// if (Number.isNaN(Number(value))) debugger;
-				value = buttonToAction(third)(value);
-				// if (Number.isNaN(Number(value))) debugger;
+				[
+					buttonToAction(first),
+					buttonToAction(second),
+					buttonToAction(third),
+				].forEach((action) => {
+					value = action(value);
+				});
 				possibleValues.add(Number(value));
 			}
 		}
 	}
 	return possibleValues;
+};
+
+const getLimitedPossibleNumbers = (
+	buttons: string[],
+	limit = 4,
+): Set<number> => {
+	const seen = new Set<string>();
+	const stack: string[] = ["0"];
+	while (stack[0]) {
+		const current = stack[0];
+		seen.add(current);
+		buttons.forEach((button) => {
+			const action = buttonToAction(button);
+			let result = action(current);
+			if (result.length > limit) result = current;
+			if (!seen.has(result)) stack.push(result);
+		});
+		stack.shift();
+	}
+	return new Set(seen.keys().toArray().map(Number));
 };
 
 const sample = `[9] [*9] [/2] [1->9] [oct] [bksp]`;
@@ -91,12 +111,34 @@ try {
 		4268,
 	);
 
+	const values = getPossibleNumbers(inputButtons);
 	console.log(
-		getPossibleNumbers(inputButtons)
+		values
 			.values()
 			.toArray()
 			.reduce((acc, v) => acc + v, 0),
 	);
+
+	const possibleLimitedSampleValues = getLimitedPossibleNumbers(
+		sampleButtons,
+		4,
+	);
+	assert.equal(
+		possibleLimitedSampleValues
+			.values()
+			.toArray()
+			.reduce((acc, v) => acc + v, 0),
+		35332647,
+	);
+
+	const limitedValues = getLimitedPossibleNumbers(inputButtons, 4);
+	console.log(
+		limitedValues
+			.values()
+			.toArray()
+			.reduce((acc, v) => acc + v, 0),
+	);
+
 	process.exit(0);
 } catch (e) {
 	console.error(e);
