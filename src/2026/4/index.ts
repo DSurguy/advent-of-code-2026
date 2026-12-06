@@ -63,6 +63,9 @@ const sampleSet = [
 	{ code: "???", expected: "r" },
 ];
 
+const sampleLong =
+	"rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
+
 try {
 	const input = await readFileSync(resolve(import.meta.dirname, "input"));
 	const barcodeSet = input
@@ -79,6 +82,13 @@ try {
 	});
 
 	console.log(getRequiredInstructionCount(barcodeSet));
+
+	assert.equal(
+		getShortestSatisfyingInput(sampleLong.split("") as roygbv[]).join(""),
+		"rrovbrgogryyrvro",
+	);
+
+	console.log(getShortestSatisfyingInput(barcodeSet.flat()).length);
 	process.exit(0);
 } catch (e) {
 	console.error(e);

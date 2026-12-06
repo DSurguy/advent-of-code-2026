@@ -40,3 +40,68 @@ The fully-illegible barcode `???` can be replaced by sending the printer any ins
 So, in this example, the total number of instructions required to produce every barcode is 16 (3 + 2 + 5 + 4 + 1 + 1).
 
 Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?
+
+## Part Two
+
+You give the Elves the barcode printer instructions, but there seems to have been a miscommunication. That document they gave you wasn't a list of barcodes - it was one barcode. They aren't sure how all the random newlines got in there.
+
+Start by removing all of the newlines in your document; this will leave you with the actual, very long barcode that needs reprinting. For example, suppose you were originally given this document:
+
+```
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+```
+
+Removing the extra whitespace leaves you with this long barcode:
+
+```
+rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
+```
+
+You still need to find the shortest sequence of instructions which causes the printer to eventually produce the barcode. In this example, this requires a minimum of 16 instructions, such as `rrovbrgogryybvro`.
+
+What is the fewest number of instructions required to reprint the single giant barcode?
+
+## Developer Notes
+
+The constraints for `?` code choice are midly relaxed here, the sample solutions provide some aesthetic code choices, but are flexible in how you fill in remaining `?`.
+
+Here's a visual of my algorithm, with the 5-length sample from the start:
+
+```
+o??v???y [o]
+ o??v???y
+ ooo          -> FAIL
+
+o??v???y [o?] -> [ov]
+  o??v???y
+  ovovov      -> FAIL
+
+o??v???y [o??]
+   o??v???y
+   o          -> FAIL
+
+o??v???y [o??v]
+    o??v???y
+    o??v      -> FAIL
+
+o??v???y [o??v?] -> [o?yv?] -> [ooyvo] OR [obyvr] OR [ovyvo]
+     o??v???y
+     o?yv?o?y -> PASS
+```
+
+When the satisfying shortest code still contains `?`, you can fill with whatever you want.
+
+I was expecting the codes to have associated costs in part two, or to be asked to create continuous sequences of codes, but it ended up not mattering.
